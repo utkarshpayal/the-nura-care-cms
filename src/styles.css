@@ -427,6 +427,17 @@ input[type="color"] { width: 36px; height: 36px; padding: 2px; border: 1px solid
 .pv-insight-card { display: grid; padding: 10px 12px; border-radius: 14px; border: 1px solid; }
 .pv-insight-card strong { font-size: 0.74rem; }
 .pv-insight-card span { font-size: 0.62rem; }
+.pv-hero-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+.pv-hero-chips em { padding: 6px 8px; border-radius: 10px; background: rgba(255, 255, 255, 0.16); font-weight: 700; }
+.pv-care { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 14px; border: 1px solid; }
+.pv-care-icon { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 8px; }
+.pv-care-text { display: grid; min-width: 0; }
+.pv-care-text strong { font-size: 0.7rem; }
+.pv-care-text span { font-size: 0.58rem; }
+.pv-care-btn { padding: 4px 9px; border-radius: 999px; font-size: 0.6rem; font-weight: 800; }
+.pv-facts { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 8px; padding-top: 8px; border-top: 1px solid; }
+.pv-facts span { display: grid; justify-items: center; font-size: 0.56rem; }
+.pv-facts b { font-size: 0.72rem; }
 .pv-hub-row { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 8px; padding: 9px 12px; border-radius: 14px; border: 1px solid; margin-bottom: 6px; }
 .pv-hub-row strong { font-size: 0.74rem; }
 .pv-hub-row span { font-size: 0.6rem; grid-row: 2; }

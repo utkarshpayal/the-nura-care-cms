@@ -14,7 +14,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ClipboardList,
-  Coins,
+  CalendarDays,
   Droplet,
   Dumbbell,
   ExternalLink,
@@ -51,6 +51,7 @@ import {
   Twitter,
   Users,
   UsersRound,
+  Stethoscope,
   X,
   Youtube,
   type LucideIcon
@@ -662,7 +663,6 @@ export const ProfileScreen: React.FC<ScreenProps & { sections?: ScreenSection[] 
           <div className="pv-stats">
             {[
               ["12", "Days tracked"],
-              ["120", "Care points"],
               ["5", "Day streak"]
             ].map(([value, label]) => (
               <span key={label} style={{ background: palette.surface, color: palette.mutedText }}>
@@ -719,7 +719,7 @@ export const HomeScreen: React.FC<ScreenProps & { sections: HomeSection[]; mode:
           <div className="pv-pills">
             {[
               { icon: Flame, label: "5 day streak" },
-              { icon: Coins, label: "120 points" }
+              { icon: CalendarDays, label: "12 days tracked" }
             ].map(({ icon: Icon, label }) => (
               <span key={label} className="pv-pill" style={{ background: palette.surface, borderColor: palette.border, color: palette.foreground }}>
                 <Icon size={10} color={palette.primary} /> {label}
@@ -750,7 +750,10 @@ export const HomeScreen: React.FC<ScreenProps & { sections: HomeSection[]; mode:
           <div className="pv-hero" style={{ background: hero, color: mode === "dark" ? palette.foreground : "#fff" }}>
             <span>Day 14 · Ovulation</span>
             <strong>Peak energy today</strong>
-            <em>Fertile window: 6 days</em>
+            <div className="pv-hero-chips">
+              <em>Next period · In 14 days</em>
+              <em>Fertile window · 10–15 Jan</em>
+            </div>
           </div>
         );
       case "quickActions":
@@ -774,6 +777,21 @@ export const HomeScreen: React.FC<ScreenProps & { sections: HomeSection[]; mode:
             ))}
           </div>
         );
+      case "careCta":
+        // The app shows it only while the Talk to a gynaecologist feature is on.
+        if (!features.some((f) => f.key === "consultation" && f.enabled)) return null;
+        return (
+          <div className="pv-care" style={{ background: palette.surface, borderColor: palette.border }}>
+            <span className="pv-care-icon" style={{ background: palette.primaryLight, color: palette.primary }}>
+              <Stethoscope size={12} />
+            </span>
+            <span className="pv-care-text">
+              <strong style={{ color: palette.foreground }}>Talk to a gynaecologist</strong>
+              <span style={{ color: palette.mutedText }}>Questions about your periods? Get a private answer.</span>
+            </span>
+            <span className="pv-care-btn" style={{ background: palette.primaryLight, color: palette.primary }}>Book</span>
+          </div>
+        );
       case "shortcuts":
         return <Shortcuts tiles={tilesIn(features, links, "home", viewAs)} palette={palette} />;
       case "promo_top":
@@ -787,8 +805,20 @@ export const HomeScreen: React.FC<ScreenProps & { sections: HomeSection[]; mode:
               {textOf(sections, "insights", "Insights")} <span style={{ color: palette.primary }}>See all</span>
             </div>
             <div className="pv-insight-card" style={{ background: palette.surface, borderColor: palette.border }}>
-              <strong style={{ color: palette.foreground }}>Cycle health</strong>
-              <span style={{ color: palette.mutedText }}>Regular · 28 day average</span>
+              <strong style={{ color: palette.foreground }}>Cycle health · 27–30 days · Regular</strong>
+              <span style={{ color: palette.mutedText }}>From your last 6 cycles.</span>
+              <div className="pv-facts" style={{ borderColor: palette.border }}>
+                {[
+                  ["5 days", "Period"],
+                  ["3 days", "Varies by"],
+                  ["High", "Prediction"]
+                ].map(([value, label]) => (
+                  <span key={label} style={{ color: palette.mutedText }}>
+                    <b style={{ color: palette.foreground }}>{value}</b>
+                    {label}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         );

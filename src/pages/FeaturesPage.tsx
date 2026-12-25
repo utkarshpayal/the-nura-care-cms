@@ -259,10 +259,8 @@ export const FeaturesPage: React.FC = () => {
 
   return (
     <div className="page">
-      <PageHeader eyebrow="Show what, where & to whom" title="Features & tiles">
-        The tiles on each screen: drag features and your own link tiles between Home, Profile and the three hubs, reorder them, restyle them, choose who
-        sees them and set their launch state. Link tiles can open a website, another app, or any screen in the app. The rest of each screen (its other
-        blocks, headings and hub names) is in <Link to="/layout">Screen layouts</Link>.
+      <PageHeader title="Features & tiles">
+        Drag tiles between screens, or open one to restyle, target or launch it. The other blocks on each screen are in <Link to="/layout">Screen layouts</Link>.
         {hiddenCount > 0 && ` ${hiddenCount} hidden right now.`}
       </PageHeader>
 
@@ -320,14 +318,6 @@ export const FeaturesPage: React.FC = () => {
                           <span className="drag-handle" draggable onDragStart={onDragStart(it.id)} onDragEnd={() => { setDragId(null); setDropTarget(null); }} title="Drag to move" aria-hidden>
                             <GripVertical size={15} />
                           </span>
-                          <div className="order-btns">
-                            <button type="button" className="icon-btn sm" aria-label={`Move ${title} up`} disabled={i === 0} onClick={() => nudge(it, p, -1)}>
-                              <ArrowUp size={13} />
-                            </button>
-                            <button type="button" className="icon-btn sm" aria-label={`Move ${title} down`} disabled={i === items.length - 1} onClick={() => nudge(it, p, 1)}>
-                              <ArrowDown size={13} />
-                            </button>
-                          </div>
                           <button type="button" className="feature-name" onClick={() => setOpen(isOpen ? null : it.id)} aria-expanded={isOpen}>
                             <strong>
                               {it.kind === "link" && <Link2 size={12} className="kind-icon" />}
@@ -363,6 +353,14 @@ export const FeaturesPage: React.FC = () => {
                               ) : null}
                             </span>
                           </button>
+                          <div className="order-btns">
+                            <button type="button" className="icon-btn sm" aria-label={`Move ${title} up`} disabled={i === 0} onClick={() => nudge(it, p, -1)}>
+                              <ArrowUp size={13} />
+                            </button>
+                            <button type="button" className="icon-btn sm" aria-label={`Move ${title} down`} disabled={i === items.length - 1} onClick={() => nudge(it, p, 1)}>
+                              <ArrowDown size={13} />
+                            </button>
+                          </div>
                           <Switch
                             checked={enabled}
                             onChange={(v) => (it.kind === "feature" ? updateFeature(it.feature.key, { enabled: v }) : updateLink(it.link.localId, { enabled: v }))}

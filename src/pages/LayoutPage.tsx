@@ -191,10 +191,8 @@ export const LayoutPage: React.FC = () => {
 
   return (
     <div className="page">
-      <PageHeader eyebrow="Screens" title="Screen layouts">
-        The blocks that make up each screen: drag to reorder, switch off, or open one to rename it, target it or schedule it. Blocks with a lock hold
-        something people always need: they can move and be renamed, but always show. The tiles inside a screen are in{" "}
-        <Link to="/features">Features &amp; tiles</Link>.
+      <PageHeader title="Screen layouts">
+        Drag blocks into order, or open one to rename, target or schedule it. Locked blocks always show. Tiles are in <Link to="/features">Features &amp; tiles</Link>.
       </PageHeader>
 
       <div className="layout-screens">

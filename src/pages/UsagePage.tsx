@@ -128,12 +128,10 @@ export const UsagePage: React.FC = () => {
   return (
     <div className="page">
       <PageHeader
-        eyebrow="Insights"
         title="Feature usage"
         actions={<Segmented label="Range" value={String(range)} onChange={(v) => setRange(Number(v) as UsageRange)} options={[{ value: "7", label: "7 days" }, { value: "30", label: "30 days" }, { value: "90", label: "90 days" }]} />}
       >
-        How often each feature is used. An open is a visit to its screen, however it was reached (a tile, a banner, a notification). A tap is a tap on its tile.
-        Devices are distinct app installs. Days are UTC.
+        An open is any visit to a feature's screen; a tap is a tap on its tile. Devices are app installs. Days are UTC.
       </PageHeader>
 
       {error ? (

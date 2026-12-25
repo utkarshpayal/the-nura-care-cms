@@ -102,9 +102,8 @@ export const HistoryPage: React.FC = () => {
 
   return (
     <div className="page narrow">
-      <PageHeader eyebrow="Safety net" title="History">
-        Every publish is saved. Restore any earlier version of a section in one click; the restore itself is recorded too.
-        The last 50 versions of each section are kept. Banners are edited individually, so they aren't versioned here.
+      <PageHeader title="History">
+        Restore any earlier version in one click. The last 50 of each section are kept. Banners aren't versioned here.
       </PageHeader>
 
       <div className="toolbar">

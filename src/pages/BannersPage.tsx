@@ -418,7 +418,6 @@ export const BannersPage: React.FC = () => {
   return (
     <div className="page">
       <PageHeader
-        eyebrow="Marketing"
         title="Banners & ads"
         actions={
           canManage && (
@@ -428,7 +427,7 @@ export const BannersPage: React.FC = () => {
           )
         }
       >
-        Promo cards on Home and in the hubs. Schedule them, point them at a screen or a website, and see how many taps they get.
+        Promo cards on Home and in the hubs, with the taps they get.
       </PageHeader>
 
       {canManage && <TemplateGallery onPick={pickTemplate} />}

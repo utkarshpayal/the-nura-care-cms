@@ -86,9 +86,8 @@ export const ThemePage: React.FC = () => {
 
   return (
     <div className="page">
-      <PageHeader eyebrow="Look & feel" title="Theme">
-        Change the app's colours for light and dark mode. Anything you don't set keeps the app's built-in colour; error
-        and warning colours are never changed from here.
+      <PageHeader title="Theme">
+        Colours for light and dark mode. Anything you don't set keeps the app's own; error and warning colours never change.
       </PageHeader>
 
       <div className="with-preview">

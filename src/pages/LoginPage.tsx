@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { Loader2, LogIn } from "lucide-react";
-import { backendLabel, errorMessage, isApiConfigured, resendLoginCode, type LoginChallenge } from "../lib/api";
+import { errorMessage, isApiConfigured, resendLoginCode, type LoginChallenge } from "../lib/api";
 import { useAuth } from "../lib/store";
+import { AuthFrame } from "../components/AuthFrame";
 
 export const LoginPage: React.FC = () => {
   const { login, verifyCode } = useAuth();
@@ -74,9 +75,8 @@ export const LoginPage: React.FC = () => {
   if (challenge) {
     const totp = challenge.method === "totp";
     return (
-      <div className="auth-page">
+      <AuthFrame>
         <form className="auth-card" onSubmit={submitCode}>
-          <img src="/logo.png" alt="" className="auth-logo" />
           <h1>{totp ? "Enter your code" : "Check your email"}</h1>
           <p className="muted">
             {totp
@@ -119,16 +119,15 @@ export const LoginPage: React.FC = () => {
             </button>
           </p>
         </form>
-      </div>
+      </AuthFrame>
     );
   }
 
   return (
-    <div className="auth-page">
+    <AuthFrame>
       <form className="auth-card" onSubmit={submit}>
-        <img src="/logo.png" alt="" className="auth-logo" />
-        <h1>Nura App CMS {backendLabel() && <em className="env-pill">{backendLabel()}</em>}</h1>
-        <p className="muted">Sign in with your Admin Workspace staff account.</p>
+        <h1>Sign in</h1>
+        <p className="muted">Use your Admin Workspace staff account.</p>
         {!isApiConfigured() && <p className="notice notice-warn small">No backend set (VITE_APP_ENV or VITE_API_BASE_URL). Copy .env.example to .env.</p>}
         {error && (
           <p className="notice notice-error small" role="alert">
@@ -147,6 +146,6 @@ export const LoginPage: React.FC = () => {
           {busy ? <Loader2 size={16} className="spin" /> : <LogIn size={16} />} Sign in
         </button>
       </form>
-    </div>
+    </AuthFrame>
   );
 };

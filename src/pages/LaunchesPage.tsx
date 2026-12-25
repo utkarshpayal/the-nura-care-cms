@@ -341,10 +341,10 @@ export const LaunchesPage: React.FC = () => {
   };
 
   const section = (title: string, list: LaunchItem[], empty: string) => (
-    <section className="card">
+    <section className={list.length ? "card" : "launch-empty"}>
       <div className="card-title-row">
         <h2 className="card-title">
-          {title} <span className="muted">({list.length})</span>
+          {title} {list.length > 0 && <span className="muted">{list.length}</span>}
         </h2>
       </div>
       {list.length ? <ul className="launch-list">{list.map(renderItem)}</ul> : <p className="muted small">{empty}</p>}
@@ -356,7 +356,6 @@ export const LaunchesPage: React.FC = () => {
   return (
     <div className="page">
       <PageHeader
-        eyebrow="What's coming, rolling out or paused"
         title="Launches"
         actions={
           <Link to="/features" className="btn btn-ghost">
@@ -364,8 +363,7 @@ export const LaunchesPage: React.FC = () => {
           </Link>
         }
       >
-        Every feature and link tile that isn't plainly live. Quick actions here publish straight away; open an item in Screens &
-        features to change its message, testers or schedule.
+        Everything that isn't plainly live. Actions here publish straight away.
         {c.updatedAt && ` Last change ${relativeTime(c.updatedAt)} by ${staffName(c.updatedBy)}.`}
       </PageHeader>
 

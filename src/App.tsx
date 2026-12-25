@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { ShieldOff } from "lucide-react";
 import { CmsProvider, canRead, useAuth, useCms } from "./lib/store";
 import { AppLayout, ErrorState, Loading } from "./components/ui";
+import { AuthFrame } from "./components/AuthFrame";
 import { LoginPage } from "./pages/LoginPage";
 import { OverviewPage } from "./pages/OverviewPage";
 import { FeaturesPage } from "./pages/FeaturesPage";
@@ -30,7 +31,7 @@ export const App: React.FC = () => {
   if (!user) return <LoginPage />;
   if (!canRead(permissions)) {
     return (
-      <div className="auth-page">
+      <AuthFrame>
         <div className="auth-card">
           <ShieldOff size={28} />
           <h1>No access to the App CMS</h1>
@@ -39,7 +40,7 @@ export const App: React.FC = () => {
             Sign out
           </button>
         </div>
-      </div>
+      </AuthFrame>
     );
   }
 

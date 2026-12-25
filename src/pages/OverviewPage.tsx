@@ -5,7 +5,6 @@ import { hubTitlesOf, relativeTime, resolvePalette, staffName } from "../lib/cat
 import { useCms } from "../lib/store";
 import { launchItems } from "../lib/launch";
 import { HomeScreen, PhoneFrame } from "../components/AppPreview";
-import { PageHeader } from "../components/ui";
 
 export const OverviewPage: React.FC = () => {
   const { config, banners, canManage, launchStats } = useCms();
@@ -32,7 +31,7 @@ export const OverviewPage: React.FC = () => {
     {
       to: "/features",
       icon: LayoutGrid,
-      title: "Features",
+      title: "Features & tiles",
       value: `${shown} of ${c.features.length} shown`,
       note: [c.features.length - shown > 0 ? `${c.features.length - shown} hidden` : "none hidden", `${moved} moved`, `${links} link tile${links === 1 ? "" : "s"}`].join(" · ")
     },
@@ -66,94 +65,93 @@ export const OverviewPage: React.FC = () => {
     }
   ];
 
+  const alerts = (
+    <>
+      {c.settings.maintenance.enabled && (
+        <p className="notice notice-error">
+          <span>
+            <strong>Maintenance mode is on.</strong> The app is blocked for everyone. <Link to="/settings">Turn it off in App settings</Link>
+          </span>
+        </p>
+      )}
+      {paused.length > 0 && (
+        <p className="notice notice-error">
+          <span>
+            <strong>{paused.length === 1 ? `${paused[0].title} is paused.` : `${paused.length} features are paused.`}</strong> People see a “short break” sheet
+            instead. <Link to="/launches">Resume in Launches</Link>
+          </span>
+        </p>
+      )}
+    </>
+  );
+
   return (
     <div className="page">
-      <PageHeader eyebrow="App CMS" title="What the app shows">
-        Control the Nura app without a release: which features appear and where, the Home screen, promo banners and the
-        colour theme. Saved changes reach users the next time the app refreshes its config (on launch, and whenever it
-        comes back to the foreground).
-      </PageHeader>
-
-      <div className="with-preview">
-        <div>
-          <div className="stat-grid">
-            {cards.map(({ to, icon: Icon, title, value, note }) => (
-              <Link key={to} to={to} className="card stat-card">
-                <span className="stat-icon">
-                  <Icon size={18} />
-                </span>
-                <span className="stat-title">{title}</span>
-                <strong>{value}</strong>
-                <span className="muted small">{note}</span>
-                <ArrowRight size={15} className="stat-go" />
-              </Link>
-            ))}
+      <header className="live">
+        <div className="live-copy">
+          <h1>What the app shows right now</h1>
+          <p>
+            {c.updatedAt
+              ? `Version ${c.version}, published ${relativeTime(c.updatedAt)} by ${staffName(c.updatedBy)}.`
+              : "Nothing changed yet, so the app uses its built-in layout."}
+          </p>
+          <div className="live-actions">
+            <Link to="/features" className="btn btn-white">
+              Edit tiles
+            </Link>
+            <Link to="/layout" className="btn btn-clear">
+              Arrange screens
+            </Link>
           </div>
-
-          {paused.length > 0 && (
-            <div className="notice notice-error" style={{ margin: "0 0 16px" }}>
-              <strong>{paused.length === 1 ? `${paused[0].title} is paused` : `${paused.length} features are paused`}</strong> — people see a “short break” sheet
-              instead. <Link to="/launches">Resume in Launches</Link>.
-            </div>
-          )}
-
-          {c.settings.maintenance.enabled && (
-            <div className="notice notice-error" style={{ margin: "0 0 16px" }}>
-              <strong>Maintenance mode is ON</strong> — the app is blocked for everyone. <Link to="/settings">Turn it off in App settings</Link>.
-            </div>
-          )}
-
-          <section className="card">
-            <h2 className="card-title">Status</h2>
-            <dl className="facts">
-              <div>
-                <dt>Config version</dt>
-                <dd>{c.version}</dd>
-              </div>
-              <div>
-                <dt>Last change</dt>
-                <dd>
-                  {c.updatedAt ? `${relativeTime(c.updatedAt)} by ${staffName(c.updatedBy)}` : "Nothing changed yet — the app uses its defaults"}
-                </dd>
-              </div>
-              <div>
-                <dt>Update prompts</dt>
-                <dd>
-                  {c.settings.update.minVersion || c.settings.update.latestVersion || c.settings.update.forceShowAll
-                    ? [
-                        c.settings.update.minVersion && `force below v${c.settings.update.minVersion}`,
-                        c.settings.update.forceShowAll ? "shown to all users" : c.settings.update.latestVersion && `suggest below v${c.settings.update.latestVersion}`
-                      ]
-                        .filter(Boolean)
-                        .join(" · ")
-                    : "Off"}
-                </dd>
-              </div>
-              <div>
-                <dt>Your access</dt>
-                <dd>{canManage ? "Can edit and publish" : "View only (ask a Super Admin for cms.manage)"}</dd>
-              </div>
-            </dl>
-          </section>
-
-          <section className="card">
-            <h2 className="card-title">Good to know</h2>
-            <ul className="tips">
-              <li>Hiding a feature removes its tile from the app. A hub with no visible features also drops off Home.</li>
-              <li>Made a mistake? History restores any earlier version of a section in one click.</li>
-              <li>Older app versions ignore settings they don't know about, so nothing here can break an old build.</li>
-              <li>If the app can't reach the server it keeps the last layout it downloaded, or its built-in defaults.</li>
-              <li>Every change is recorded in the Admin Workspace's audit log.</li>
-            </ul>
-          </section>
         </div>
-
-        <aside className="preview-col">
-          <p className="muted small center">Home screen right now</p>
+        <div className="live-phone">
           <PhoneFrame palette={palette}>
             <HomeScreen sections={c.homeSections} hubTitles={hubTitlesOf(c)} features={c.features} links={c.customTiles} banners={banners} palette={palette} mode="light" />
           </PhoneFrame>
-        </aside>
+        </div>
+      </header>
+
+      {alerts}
+
+      <nav className="ov-rows" aria-label="Sections">
+        {cards.map(({ to, icon: Icon, title, value, note }) => (
+          <Link key={to} to={to}>
+            <Icon size={20} />
+            <span>{title}</span>
+            <strong>{value}</strong>
+            <small>{note}</small>
+            <ArrowRight size={18} />
+          </Link>
+        ))}
+      </nav>
+
+      <div className="ov-foot">
+        <dl className="facts">
+          <div>
+            <dt>Update prompts</dt>
+            <dd>
+              {c.settings.update.minVersion || c.settings.update.latestVersion || c.settings.update.forceShowAll
+                ? [
+                    c.settings.update.minVersion && `force below v${c.settings.update.minVersion}`,
+                    c.settings.update.forceShowAll ? "shown to all users" : c.settings.update.latestVersion && `suggest below v${c.settings.update.latestVersion}`
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")
+                : "Off"}
+            </dd>
+          </div>
+          <div>
+            <dt>Your access</dt>
+            <dd>{canManage ? "Can edit and publish" : "View only (ask a Super Admin for cms.manage)"}</dd>
+          </div>
+        </dl>
+        <ul className="tips">
+          <li>People get changes when they next open the app or come back to it.</li>
+          <li>
+            Made a mistake? <Link to="/history">History</Link> restores any earlier version. Nothing here can break an old build.
+          </li>
+          <li>Hiding every feature in a hub also hides that hub on Home.</li>
+        </ul>
       </div>
     </div>
   );

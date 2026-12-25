@@ -28,20 +28,21 @@ const HUB_HELP: Record<string, string> = {
 
 const SECTION_HELP: Record<Screen, Record<string, string>> = {
   home: {
-    statPills: "Streak and points counters under the greeting.",
+    statPills: "Streak and days-tracked counters. Hidden in each person's default layout.",
     weekStrip: "This week's days with the cycle day marker.",
     promo_top: "Shows live banners placed in “Home — top slot”.",
-    phaseHero: "The big cycle-phase card.",
+    phaseHero: "The cycle card: day, phase, next period and (per goal) fertile dates.",
     quickActions: "Log period / symptoms / mood buttons.",
+    careCta: "Talk to a gynaecologist card. Only shows while that feature is on.",
     shortcuts: "Features and link tiles placed on Home. Hidden while empty.",
     promo_middle: "Shows live banners placed in “Home — middle slot”.",
-    insights: "Cycle health and length trend carousel.",
+    insights: "Cycle health (range, regular or not, period length, spread, prediction confidence) and the cycle length trend.",
     moreForYou: "Entry cards for the three hubs (a hub with no visible features is skipped)."
   },
   profile: {
     identity: "Photo, name, email and the Edit profile button.",
     completeProfile: "Asks for a photo or phone number. Only shows while one is missing.",
-    stats: "Days tracked, care points and day streak.",
+    stats: "Days tracked and day streak.",
     account: "Achievements, subscription and government schemes.",
     preferences: "Notification, anonymous mode and Gen Z mode toggles.",
     privacyHelp: "App lock, data privacy and Help & support.",
@@ -190,10 +191,8 @@ export const LayoutPage: React.FC = () => {
 
   return (
     <div className="page">
-      <PageHeader eyebrow="Screens" title="Screen layouts">
-        The blocks that make up each screen: drag to reorder, switch off, or open one to rename it, target it or schedule it. Blocks with a lock hold
-        something people always need: they can move and be renamed, but always show. The tiles inside a screen are in{" "}
-        <Link to="/features">Features &amp; tiles</Link>.
+      <PageHeader title="Screen layouts">
+        Drag blocks into order, or open one to rename, target or schedule it. Locked blocks always show. Tiles are in <Link to="/features">Features &amp; tiles</Link>.
       </PageHeader>
 
       <div className="layout-screens">

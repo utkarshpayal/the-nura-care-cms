@@ -127,9 +127,8 @@ export const SettingsPage: React.FC = () => {
 
   return (
     <div className="page">
-      <PageHeader eyebrow="Production controls" title="App settings">
-        App-wide switches for incidents and releases. They reach every user on their next config refresh (launch, return
-        to the app, or pull-to-refresh on Home).
+      <PageHeader title="App settings">
+        Switches for incidents and releases. They reach everyone the next time the app refreshes.
       </PageHeader>
 
       {saved.maintenance.enabled && (

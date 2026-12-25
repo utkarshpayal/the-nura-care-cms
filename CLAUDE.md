@@ -28,6 +28,7 @@ npm run build     # tsc --noEmit + vite build; this is the CI check
 
 - **Backend:** `src/lib/api.ts`. `VITE_API_BASE_URL` wins if set; otherwise `VITE_APP_ENV` (`prod` | `stage`) picks `https://www.backend.thenura.care` / `https://stage.backend.thenura.care`, and on Vercel it defaults from `VERCEL_ENV` (Production → prod, Preview → stage; see `vite.config.ts`). Any non-prod backend shows a Staging / Local / Custom backend pill in the header.
 - **Layout:** `src/lib/api.ts` (client and types), `src/lib/store.tsx` (auth and loaded config), `src/lib/catalog.ts` (labels, palette, presets), `src/lib/launch.ts`, `src/components/AppPreview.tsx` (phone previews), `src/pages/` (one per page).
+- **Look:** matches the website: Manrope, berry `#2B0A1C` menu, rose `#C2416F`, hairline rows over nested cards, one-line page intros. The menu groups are `NAV` in `src/components/ui.tsx` (a full-screen panel under 900px); sign-in screens share `src/components/AuthFrame.tsx`. Status colours (amber, violet, red pills) keep their meaning.
 - **Contract:** the config shape is shared with the app (`period-buddy` `lib/appConfig.ts`, `FEATURE_REGISTRY`) and the backend (`constants/appCatalog.js`). A new feature key or field must land in all three, and unknown keys are ignored by the other side.
 - **Access:** `cms.read` views, `cms.manage` publishes. Saves are optimistic-locked: a stale edit is refused, never merged.
 - **PWA:** bump `CACHE` in `public/sw.js` to force installed copies to refresh.

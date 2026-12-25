@@ -482,8 +482,8 @@ export const CycleSyncPage: React.FC = () => {
 
   return (
     <div className="page">
-      <PageHeader eyebrow="Gen Z pack" title="Your Era tips">
-        The app's “Your Era” screen turns each cycle phase into an era and shows cycle-syncing tips for it. Edit what each era suggests to move, eat, do and vibe to.
+      <PageHeader title="Your Era tips">
+        What the app's “Your Era” screen suggests in each cycle phase.
       </PageHeader>
 
       {data.usingDefaults && (

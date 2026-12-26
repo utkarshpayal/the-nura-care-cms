@@ -2,10 +2,10 @@ import { EVERYONE, type BannerInput } from "./api";
 
 /**
  * Ready-made banners for the Banners page. Picking one uploads its artwork
- * (public/banner-templates, drawn by scripts/banner-art.py) and opens the
+ * (public/banner-templates; see README.md) and opens the
  * editor prefilled, so nothing goes live until someone saves it.
  */
-export type BannerTemplateGroup = "social" | "grow" | "in_app" | "support";
+export type BannerTemplateGroup = "seasonal" | "social" | "grow" | "in_app" | "support";
 
 export type BannerTemplate = {
   key: string;
@@ -19,6 +19,7 @@ export type BannerTemplate = {
 };
 
 export const TEMPLATE_GROUP_LABEL: Record<BannerTemplateGroup, string> = {
+  seasonal: "Seasonal",
   social: "Social & community",
   grow: "Grow Nura",
   in_app: "Inside the app",
@@ -46,6 +47,116 @@ const base = {
 } satisfies Partial<BannerInput>;
 
 export const BANNER_TEMPLATES: BannerTemplate[] = [
+  // Dates are midnight in India (UTC+5:30).
+  {
+    key: "nura-new-year",
+    name: "New Year 2027",
+    group: "seasonal",
+    image: "nura-new-year.png",
+    setupNote: "Runs 31 Dec to 7 Jan (India time)",
+    banner: {
+      ...base,
+      title: "New year, in tune with you",
+      subtitle: "Start 2027 by getting to know your cycle",
+      ctaLabel: "Log today",
+      action: { type: "route", value: "/(app)/tracker?log=today", fallbackUrl: null },
+      audience: { ...EVERYONE, segment: "signed_in" },
+      priority: 90,
+      startAt: "2026-12-30T18:30:00.000Z",
+      endAt: "2027-01-07T18:30:00.000Z"
+    }
+  },
+  {
+    key: "nura-log",
+    name: "Log today (new look)",
+    group: "in_app",
+    image: "nura-log.png",
+    banner: {
+      ...base,
+      title: "How are you feeling today?",
+      subtitle: "Just a few taps for better predictions",
+      ctaLabel: "Log today",
+      action: { type: "route", value: "/(app)/tracker?log=today", fallbackUrl: null },
+      audience: { ...EVERYONE, segment: "signed_in" },
+      priority: 60
+    }
+  },
+  {
+    key: "nura-ask-ai",
+    name: "Ask Nura AI (new look)",
+    group: "in_app",
+    image: "nura-ask-ai.png",
+    banner: {
+      ...base,
+      title: "Got a question? Ask Nura AI",
+      subtitle: "By voice or text, in Hindi or English",
+      ctaLabel: "Ask now",
+      action: { type: "route", value: "/(app)/qa", fallbackUrl: null },
+      placement: "home_middle",
+      priority: 60
+    }
+  },
+  {
+    key: "nura-doctor",
+    name: "Book a doctor (new look)",
+    group: "in_app",
+    image: "nura-doctor.png",
+    banner: {
+      ...base,
+      title: "Talk to a gynaecologist",
+      subtitle: "A private video call, from home",
+      ctaLabel: "Book a call",
+      action: { type: "route", value: "/(app)/consultation", fallbackUrl: null },
+      placement: "care_hub",
+      priority: 60
+    }
+  },
+  {
+    key: "nura-premium",
+    name: "Nura Premium (new look)",
+    group: "grow",
+    image: "nura-premium.png",
+    banner: {
+      ...base,
+      title: "Do more with Nura Premium",
+      subtitle: "Paid ahead, no auto-renewal",
+      ctaLabel: "See plans",
+      action: { type: "route", value: "/(app)/subscription", fallbackUrl: null },
+      placement: "profile",
+      audience: { ...EVERYONE, segment: "free" },
+      priority: 60
+    }
+  },
+  {
+    key: "nura-forest",
+    name: "Wellness forest (new look)",
+    group: "in_app",
+    image: "nura-forest.png",
+    banner: {
+      ...base,
+      title: "Grow your own wellness forest",
+      subtitle: "Healthy habits help your tree grow",
+      ctaLabel: "See my tree",
+      action: { type: "route", value: "/(app)/forest", fallbackUrl: null },
+      placement: "wellness_hub",
+      priority: 60
+    }
+  },
+  {
+    key: "nura-schemes",
+    name: "Government health schemes",
+    group: "in_app",
+    image: "nura-schemes.png",
+    banner: {
+      ...base,
+      title: "Health schemes made for women",
+      subtitle: "See what you may be eligible for",
+      ctaLabel: "Check now",
+      action: { type: "route", value: "/(app)/government-schemes", fallbackUrl: null },
+      placement: "explore_hub",
+      priority: 60
+    }
+  },
   {
     key: "whatsapp-community",
     name: "Join our WhatsApp community",
